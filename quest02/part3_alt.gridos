@@ -1,0 +1,40 @@
+HEADS AAD
+
+START *** SCAN *** SRD
+
+// Horizontal scan
+SCAN AA* SCAN **@ RRD
+SCAN BB* SCAN **@ RRD
+SCAN AB* SCAN *** RRS
+SCAN BA* SCAN *** RRS
+
+// EOL
+SCAN A_* CR *** DDS
+SCAN B_* CR *** DDS
+
+CR !** CR         *** LLS
+CR _!* SCAN       *** RRS
+CR __* PRIME_VERT *** UUD // EOF
+
+// Dance to put heads into position for vertical scan
+PRIME_VERT  !** PRIME_VERT  *** LLS
+PRIME_VERT  _!* PRIME_VERT  *** UUS
+PRIME_VERT  __* PRIME2_VERT *** RDS
+PRIME2_VERT *** VERT        *** DDS
+
+// Vertical scan
+VERT AA* VERT @** DDS
+VERT AB* VERT _** DDS
+VERT BA* VERT _** DDS
+VERT BB* VERT @** DDS
+
+VERT A@* VERT_CR _** RRS
+VERT B@* VERT_CR _** RRS
+
+// EOC 
+VERT A_* VERT_CR _** RRS
+VERT B_* VERT_CR _** RRS
+
+VERT_CR !** VERT_CR *** UUS
+VERT_CR _!* VERT    *** DDR
+VERT_CR __* STOP    *** DDS

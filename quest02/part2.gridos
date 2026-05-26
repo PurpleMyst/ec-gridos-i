@@ -1,0 +1,14 @@
+HEADS AA
+
+START ** SCAN ** SR
+
+SCAN AA SCAN @* RR
+SCAN BB SCAN @* RR
+SCAN AB SCAN _* RR
+SCAN BA SCAN _* RR
+
+SCAN !_ CR __ DD
+
+CR __ STOP __ SS
+CR !* CR ** LL
+CR _! SCAN ** RR
