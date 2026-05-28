@@ -1,0 +1,25 @@
+HEADS AAAAAA
+
+START  ****** START2 ****** SDDSDD
+START2 ****** START3 ****** SSDSSD
+START3 ****** FIND   ****** SSSRRR
+
+FIND #__#__ FIND ****** RRRRRR
+FIND #__=__ FIND_END ***S** RRRRRR
+FIND_END S__=__ FIND_END ****** SSSRRR
+FIND_END S__#__ FOUND_END ****** SSSLLL
+FIND ~***** FIND ****** RRRRRR
+FIND ***_** STOP ****** SSSSSS
+
+FOUND_END S__=__ EDGE ~**~** RRRLLL
+FOUND_END S__S__ FIND ~**~** SSSRRR
+
+EDGE =__=__ EDGE2 ~~_~~_ RRRLLL
+EDGE ~__~__ FIND ****** LLLRRR
+EDGE2 =__=__ EDGE2 ~~~~~~ RRRLLL
+EDGE2 ~*_~*_ NEXT ****** SSSSSS
+EDGE2 ~~~~~~ NEXT ****** LLLRRR
+
+NEXT ~***** NEXT ****** RRRSSS
+NEXT #**~** NEXT ****** SSSRRR
+NEXT #**#** FIND ****** SSSRRR
