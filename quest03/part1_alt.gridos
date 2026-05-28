@@ -1,0 +1,10 @@
+HEADS AAAA
+
+START **** LOOP **** LSRD
+
+LOOP *#** LOOP **** RRRR
+LOOP #=** LOOP *~** RRRR
+LOOP ~==* LOOP *~*~ RRRR
+LOOP ~=#* LOOP *~*_ RRRR
+LOOP *_** STOP **** SSSS
+
