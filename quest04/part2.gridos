@@ -1,0 +1,36 @@
+HEADS AA
+
+START ** LOOP ** SD
+
+LOOP ## LOOP ** RR
+LOOP == LOOP ** RR
+LOOP =| TRIM || RR
+LOOP |= TRIM || RR
+LOOP || RET ** SS
+
+TRIM !_ TRIM __ RR
+TRIM _! TRIM __ RR
+TRIM __ RET ** LL
+
+RET _* RET ** LL
+RET =* RET ** LL
+RET |* RET ** LL
+RET #* LOOP ** DD
+LOOP #_ LOOP2 ** UU
+
+LOOP2 ## LOOP2 ** RR
+LOOP2 == LOOP2 ** RR
+LOOP2 =| TRIM2 || RR
+LOOP2 |= TRIM2 || RR
+LOOP2 || RET2 ** SS
+
+TRIM2 !_ TRIM2 __ RR
+TRIM2 _! TRIM2 __ RR
+TRIM2 __ RET2 ** LL
+
+RET2 _* RET2 ** LL
+RET2 =* RET2 ** LL
+RET2 |* RET2 ** LL
+RET2 #* LOOP2 ** UU
+
+LOOP2 _* STOP ** SS

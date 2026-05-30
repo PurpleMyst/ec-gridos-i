@@ -1,0 +1,9 @@
+HEADS AA
+
+START ## START ** SR
+START *= START ** RR
+START #| START ** DD
+START =| RET |_ LL
+RET #* START ** DD
+RET =* RET ** LL
+START _* STOP ** SS
