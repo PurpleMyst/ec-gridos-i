@@ -1,0 +1,60 @@
+HEADS BA
+
+START    ** MARK_END ** DD
+
+MARK_END _* FOO      @* RS
+FOO      _* BAR      @* US
+BAR      =* BAZ      ** DS
+BAZ      @* FOO      ** RS
+BAR      |* RET      ** LS
+RET      =* RET      ** LS
+RET      #* TOP      ** US
+
+TOP      !* TOP      ** US
+TOP      _* LOOP     ** DS
+
+LOOP     #* LOOP     ** RS
+LOOP     =* LOOP     ** RS
+LOOP     |* LOOP2    ** DS
+
+LOOP2    _* LOOP2    ** LS
+LOOP2    |* LOOP2    ** DS
+LOOP2    =* LOOP2    ** DS
+LOOP2    @* MARK     @* US
+
+MARK     =* MARK     ** US
+MARK     |* MARK2    \* LS
+MARK2    =* MARK2    -* LS
+
+MARK2    #* PREP_P2  ** US
+PREP_P2  #* PREP_P2  ** US
+PREP_P2  _* P2_LOOP  ** DS
+
+P2_LOOP  ## P2_LOOP  ** RR
+P2_LOOP  == P2_LOOP  ** RR
+P2_LOOP  =| P2_TRIM  || RR
+P2_LOOP  |= P2_TRIM  || RR
+P2_LOOP  || P2_RET   ** SS
+P2_TRIM  !_ P2_TRIM  __ RR
+P2_TRIM  _! P2_TRIM  __ RR
+P2_TRIM  __ P2_RET   ** LL
+P2_RET   _* P2_RET   ** LL
+P2_RET   =* P2_RET   ** LL
+P2_RET   |* P2_RET   ** LL
+P2_RET   #* P2_LOOP  ** DD
+P2_LOOP  #_ P2_LOOP2 ** UU
+P2_LOOP2 ## P2_LOOP2 ** RR
+P2_LOOP2 == P2_LOOP2 ** RR
+P2_LOOP2 =| P2_TRIM2 || RR
+P2_LOOP2 |= P2_TRIM2 || RR
+P2_LOOP2 || P2_RET2  ** SS
+P2_TRIM2 !_ P2_TRIM2 __ RR
+P2_TRIM2 _! P2_TRIM2 __ RR
+P2_TRIM2 __ P2_RET2  ** LL
+P2_RET2  _* P2_RET2  ** LL
+P2_RET2  =* P2_RET2  ** LL
+P2_RET2  |* P2_RET2  ** LL
+P2_RET2  #* P2_LOOP2 ** UU
+P2_LOOP2 _* P2_STOP  ** SS
+
+P2_LOOP 
