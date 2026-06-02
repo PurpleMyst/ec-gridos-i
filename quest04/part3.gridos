@@ -2,13 +2,16 @@ HEADS BA
 
 START    ** MARK_END ** DD
 
-MARK_END _* FOO      @* RS
-FOO      _* BAR      @* US
-BAR      =* BAZ      ** DS
-BAZ      @* FOO      ** RS
-BAR      |* RET      ** LS
-RET      =* RET      ** LS
-RET      #* TOP      ** US
+MARK_END  _! MARK_END  ** SD
+MARK_END  __ MARK_END2 ** SU
+MARK_END2 _! MARK_END2 @* RR
+MARK_END2 *_ MARK_END3 ** LL
+MARK_END3 *| MARK_END3 ** LL
+MARK_END3 *= MARK_END3 ** LL
+MARK_END3 *# MARK_END4 ** UU
+MARK_END4 *! MARK_END4 ** UU
+MARK_END4 *_ MARK_END5 ** DD
+MARK_END5 ** LOOP ** UD
 
 TOP      !* TOP      ** US
 TOP      _* LOOP     ** DS
